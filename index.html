@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兒童節益智遊戲園地</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', '微軟正黑體', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .game-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* 記憶配對遊戲 */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            width: 60px;
+            height: 60px;
+            background: #667eea;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+            background: #764ba2;
+        }
+
+        .memory-card.flipped {
+            background: #f9d979;
+            color: #333;
+        }
+
+        /* 數字配對遊戲 */
+        .matching-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .match-item {
+            padding: 12px;
+            text-align: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .match-item:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        .match-item.matched {
+            background: #51cf66;
+            color: white;
+        }
+
+        /* 找不同遊戲 */
+        .spot-difference {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .difference-image {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .difference-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .item {
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .item.hidden {
+            visibility: hidden;
+        }
+
+        /* 遊戲狀態 */
+        .game-status {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f9d979;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            min-height: 30px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* 邏輯謎題 */
+        .puzzle-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            padding: 12px;
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f9f9f9;
+        }
+
+        .option-btn.correct {
+            background: #51cf66;
+            color: white;
+            border-color: #51cf66;
+        }
+
+        .option-btn.incorrect {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+        /* 動畫 */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .emoji {
+            display: inline-block;
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .memory-card {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎉 兒童節益智遊戲園地 🎉</h1>
+            <p>快來挑戰你的聰慧，和朋友一起享受遊戲的樂趣！</p>
+        </header>
+
+        <div class="games-grid">
+            <!-- 遊戲1: 記憶配對 -->
+            <div class="game-card">
+                <h2>🎮 記憶配對遊戲</h2>
+                <p>點擊卡片找出相同的圖案。看你能在多少步內完成！</p>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <button onclick="initMemoryGame()">重新開始</button>
+                <div class="game-status" id="memoryStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲2: 數字配對 -->
+            <div class="game-card">
+                <h2>🔢 數字配對遊戲</h2>
+                <p>將數字和對應的說法配對。選兩個一樣的項目！</p>
+                <div class="matching-grid" id="matchingGrid"></div>
+                <button onclick="initMatchingGame()">重新開始</button>
+                <div class="game-status" id="matchingStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲3: 邏輯謎題 -->
+            <div class="game-card">
+                <h2>🧩 邏輯謎題</h2>
+                <p id="puzzleQuestion">題目會正在載入...</p>
+                <div class="puzzle-options" id="puzzleOptions"></div>
+                <button onclick="initLogicPuzzle()">下一題</button>
+                <div class="game-status" id="puzzleStatus">正在準備題目...</div>
+            </div>
+
+            <!-- 遊戲4: 找不同 -->
+            <div class="game-card">
+                <h2>👀 找不同遊戲</h2>
+                <p>左邊是完整的，右邊缺了一個東西。找出缺少的東西！</p>
+                <div class="spot-difference">
+                    <div class="difference-image">
+                        <p><strong>完整版</strong></p>
+                        <div class="difference-grid" id="completeGrid"></div>
+                    </div>
+                    <div class="difference-image">
+                        <p><strong>缺一版</strong></p>
+                        <div class="difference-grid" id="incompleteGrid"></div>
+                    </div>
+                </div>
+                <button onclick="initSpotDifference()">重新開始</button>
+                <div class="game-status" id="differenceStatus">找出右邊缺少的東西！</div>
+            </div>
+
+            <!-- 遊戲5: 圖案排序 -->
+            <div class="game-card">
+                <h2>📊 圖案排序遊戲</h2>
+                <p>根據提示重新排列圖案。點擊按鈕移動！</p>
+                <div id="sortingDisplay" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 20px 0;"></div>
+                <p id="sortingHint" style="color: #666; font-size: 0.9em; margin: 10px 0;"></p>
+                <button onclick="initSortingGame()">重新開始</button>
+                <div class="game-status" id="sortingStatus">準備好了嗎？</div>
+            </div>
+
+            <!-- 遊戲6: 色彩配對 -->
+            <div class="game-card">
+                <h2>🎨 色彩配對遊戲</h2>
+                <p>將色彩與其名稱配對。點擊匹配的項目！</p>
+                <div class="matching-grid" id="colorGrid"></div>
+                <button onclick="initColorMatching()">重新開始</button>
+                <div class="game-status" id="colorStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 記憶配對遊戲
+        let memoryCards = ['🍎', '🍎', '🍌', '🍌', '🍊', '🍊', '🍓', '🍓', '🍰', '🍰', '🎂', '🎂', '🍭', '🍭', '🧁', '🧁'];
+        let flipped = [];
+        let matched = 0;
+        let moves = 0;
+
+        function initMemoryGame() {
+            memoryCards.sort(() => Math.random() - 0.5);
+            flipped = [];
+            matched = 0;
+            moves = 0;
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            memoryCards.forEach((card, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'memory-card';
+                btn.textContent = '?';
+                btn.onclick = () => flipCard(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('memoryStatus').textContent = '已翻轉: 0 步';
+        }
+
+        function flipCard(index, btn) {
+            if (flipped.length < 2 && btn.textContent === '?') {
+                btn.textContent = memoryCards[index];
+                btn.classList.add('flipped');
+                flipped.push({ index, btn });
+
+                if (flipped.length === 2) {
+                    moves++;
+                    if (memoryCards[flipped[0].index] === memoryCards[flipped[1].index]) {
+                        matched += 2;
+                        flipped = [];
+                        if (matched === memoryCards.length) {
+                            document.getElementById('memoryStatus').textContent = `🎉 完成！用了 ${moves} 步`;
+                        } else {
+                            document.getElementById('memoryStatus').textContent = `已配對: ${matched}/${memoryCards.length} | 步數: ${moves}`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            flipped[0].btn.textContent = '?';
+                            flipped[0].btn.classList.remove('flipped');
+                            flipped[1].btn.textContent = '?';
+                            flipped[1].btn.classList.remove('flipped');
+                            flipped = [];
+                            document.getElementById('memoryStatus').textContent = `已翻轉: ${moves} 步`;
+                        }, 800);
+                    }
+                }
+            }
+        }
+
+        // 數字配對遊戲
+        let matchingCards = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '一', '二', '三', '四'];
+        let selectedMatching = [];
+        let matchedPairs = 0;
+
+        function initMatchingGame() {
+            matchingCards.sort(() => Math.random() - 0.5);
+            selectedMatching = [];
+            matchedPairs = 0;
+            const grid = document.getElementById('matchingGrid');
+            grid.innerHTML = '';
+            
+            matchingCards.forEach((card, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = card;
+                btn.onclick = () => selectMatchingItem(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('matchingStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectMatchingItem(index, btn) {
+            if (selectedMatching.length < 2 && !btn.classList.contains('matched')) {
+                selectedMatching.push({ index, btn });
+                
+                if (selectedMatching.length === 2) {
+                    const [first, second] = selectedMatching;
+                    const isMatch = (first.index < 4 && second.index >= 4) || (first.index >= 4 && second.index < 4);
+                    
+                    if (isMatch && parseInt(matchingCards[first.index]) === parseInt(matchingCards[second.index])) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        matchedPairs++;
+                        selectedMatching = [];
+                        
+                        if (matchedPairs === 4) {
+                            document.getElementById('matchingStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('matchingStatus').textContent = `已配對: ${matchedPairs}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            selectedMatching = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 邏輯謎題
+        const puzzles = [
+            {
+                question: '🐱 貓有 4 隻腳，3 隻貓有幾隻腳？',
+                options: ['8 隻', '10 隻', '12 隻', '16 隻'],
+                correct: 2
+            },
+            {
+                question: '🎈 媽媽買了 5 個氣球，又買了 3 個。一陣風吹破了 2 個，還剩幾個？',
+                options: ['5 個', '6 個', '8 個', '3 個'],
+                correct: 1
+            },
+            {
+                question: '🌳 樹上有 10 隻鳥，獵人射走了 1 隻，樹上還有幾隻？',
+                options: ['9 隻', '8 隻', '10 隻', '0 隻'],
+                correct: 3
+            },
+            {
+                question: '🍎 我有一個紅蘋果，給了你一個，我還有幾個？',
+                options: ['0 個', '1 個', '2 個', '-1 個'],
+                correct: 0
+            }
+        ];
+        let currentPuzzle = 0;
+        let puzzleCorrect = 0;
+
+        function initLogicPuzzle() {
+            currentPuzzle = Math.floor(Math.random() * puzzles.length);
+            const puzzle = puzzles[currentPuzzle];
+            document.getElementById('puzzleQuestion').textContent = puzzle.question;
+            
+            const optionsDiv = document.getElementById('puzzleOptions');
+            optionsDiv.innerHTML = '';
+            
+            puzzle.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkPuzzleAnswer(index, puzzle.correct, btn);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('puzzleStatus').textContent = '已答對: ' + puzzleCorrect + ' 題';
+        }
+
+        function checkPuzzleAnswer(index, correct, btn) {
+            if (index === correct) {
+                btn.classList.add('correct');
+                puzzleCorrect++;
+                document.getElementById('puzzleStatus').textContent = '✅ 正確！已答對: ' + puzzleCorrect + ' 題';
+            } else {
+                btn.classList.add('incorrect');
+                document.getElementById('puzzleStatus').textContent = '❌ 遺憾！答案是: ' + puzzles[currentPuzzle].options[correct];
+            }
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+        }
+
+        // 找不同遊戲
+        const fruits = ['🍎', '🍌', '🍊', '🍓', '🍉', '🍑', '🥝', '🍒', '🍍'];
+
+        function initSpotDifference() {
+            const selected = fruits.slice(0, 8).sort(() => Math.random() - 0.5);
+            const missing = fruits.slice(0, 8).sort(() => Math.random() - 0.5);
+            const removeIndex = Math.floor(Math.random() * 8);
+            const missingItem = missing[removeIndex];
+            missing.splice(removeIndex, 1);
+
+            const completeGrid = document.getElementById('completeGrid');
+            const incompleteGrid = document.getElementById('incompleteGrid');
+            completeGrid.innerHTML = '';
+            incompleteGrid.innerHTML = '';
+
+            selected.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.textContent = item;
+                completeGrid.appendChild(div);
+            });
+
+            missing.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.textContent = item;
+                incompleteGrid.appendChild(div);
+            });
+
+            const emptyDiv = document.createElement('div');
+            emptyDiv.className = 'item hidden';
+            incompleteGrid.appendChild(emptyDiv);
+
+            document.getElementById('differenceStatus').textContent = '認真找找看！缺少: ' + missingItem;
+        }
+
+        // 圖案排序遊戲
+        let sortingItems = ['🔴', '🟡', '🔵', '🟢', '🔴', '🟡', '🔵', '🟢'];
+        let sortingCorrect = false;
+
+        function initSortingGame() {
+            sortingItems.sort(() => Math.random() - 0.5);
+            sortingCorrect = false;
+            
+            const display = document.getElementById('sortingDisplay');
+            display.innerHTML = '';
+            
+            sortingItems.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'memory-card';
+                btn.textContent = item;
+                btn.style.width = '100%';
+                btn.style.height = '50px';
+                btn.onclick = () => swapItems(index);
+                btn.id = 'sort-' + index;
+                display.appendChild(btn);
+            });
+            
+            document.getElementById('sortingHint').textContent = '目標: 紅 → 黃 → 藍 → 綠 → 紅 → 黃 → 藍 → 綠';
+            document.getElementById('sortingStatus').textContent = '準備好了嗎？';
+        }
+
+        function swapItems(index) {
+            if (index < sortingItems.length - 1) {
+                [sortingItems[index], sortingItems[index + 1]] = [sortingItems[index + 1], sortingItems[index]];
+                
+                document.getElementById('sort-' + index).textContent = sortingItems[index];
+                document.getElementById('sort-' + (index + 1)).textContent = sortingItems[index + 1];
+                
+                const ordered = ['🔴', '🟡', '🔵', '🟢', '🔴', '🟡', '🔵', '🟢'].join('');
+                if (sortingItems.join('') === ordered) {
+                    document.getElementById('sortingStatus').textContent = '🎉 排序完成！';
+                }
+            }
+        }
+
+        // 色彩配對遊戲
+        let colorCards = ['🔴', '🟡', '🔵', '🟢', '紅色', '黃色', '藍色', '綠色'];
+        let colorColors = ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4d96ff', '#ff6b6b', '#ffd93d', '#6bcf7f', '#4d96ff'];
+        let selectedColors = [];
+        let colorMatched = 0;
+
+        function initColorMatching() {
+            const indices = [0, 1, 2, 3, 4, 5, 6, 7];
+            indices.sort(() => Math.random() - 0.5);
+            selectedColors = [];
+            colorMatched = 0;
+
+            const grid = document.getElementById('colorGrid');
+            grid.innerHTML = '';
+            
+            indices.forEach((idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = colorCards[idx];
+                btn.style.background = colorColors[idx];
+                btn.style.color = 'white';
+                btn.onclick = () => selectColorItem(idx, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('colorStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectColorItem(index, btn) {
+            if (selectedColors.length < 2 && !btn.classList.contains('matched')) {
+                selectedColors.push({ index, btn });
+                
+                if (selectedColors.length === 2) {
+                    const [first, second] = selectedColors;
+                    let isMatch = false;
+
+                    if (first.index < 4 && second.index >= 4) {
+                        isMatch = colorColors[first.index] === colorColors[second.index];
+                    } else if (first.index >= 4 && second.index < 4) {
+                        isMatch = colorColors[first.index] === colorColors[second.index];
+                    }
+
+                    if (isMatch) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        colorMatched++;
+                        selectedColors = [];
+                        
+                        if (colorMatched === 4) {
+                            document.getElementById('colorStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('colorStatus').textContent = `已配對: ${colorMatched}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            selectedColors = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 初始化所有遊戲
+        window.onload = () => {
+            initMemoryGame();
+            initMatchingGame();
+            initLogicPuzzle();
+            initSpotDifference();
+            initSortingGame();
+            initColorMatching();
+        };
+    </script>
+</body>
+</html>

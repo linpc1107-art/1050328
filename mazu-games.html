@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>媽祖聖誕趣味遊戲</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', '微軟正黑體', sans-serif;
+            background: linear-gradient(135deg, #d4af37 0%, #f39c12 50%, #c0392b 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #c0392b;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-card h2 {
+            color: #c0392b;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .game-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* 遊戲網格 */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .game-item {
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+            font-weight: bold;
+            user-select: none;
+            border: 2px solid transparent;
+        }
+
+        .game-item:hover {
+            transform: scale(1.05);
+            background: #e8e8e8;
+        }
+
+        .game-item.selected {
+            border-color: #c0392b;
+            background: #ffe4e1;
+        }
+
+        .game-item.matched {
+            background: #51cf66;
+            color: white;
+            border-color: #51cf66;
+        }
+
+        /* 記憶卡片 */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            color: white;
+            margin: 0 auto;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(192, 57, 43, 0.4);
+        }
+
+        .memory-card.flipped {
+            background: linear-gradient(135deg, #f39c12 0%, #ffd700 100%);
+            color: #333;
+        }
+
+        /* 選項按鈕 */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            padding: 12px;
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .option-btn:hover {
+            border-color: #c0392b;
+            background: #f9f9f9;
+        }
+
+        .option-btn.correct {
+            background: #51cf66;
+            color: white;
+            border-color: #51cf66;
+        }
+
+        .option-btn.incorrect {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+        /* 遊戲狀態 */
+        .game-status {
+            margin-top: 15px;
+            padding: 10px;
+            background: #ffd700;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            min-height: 30px;
+        }
+
+        /* 按鈕 */
+        button {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(192, 57, 43, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* 配對遊戲 */
+        .matching-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .match-item {
+            padding: 15px;
+            text-align: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .match-item:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        .match-item.matched {
+            background: #51cf66;
+            color: white;
+        }
+
+        /* 問答題目 */
+        .quiz-section {
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* 動畫 */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .emoji {
+            display: inline-block;
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+
+        /* 排行榜 */
+        .leaderboard {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .leaderboard h3 {
+            color: #c0392b;
+            margin-bottom: 10px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .memory-card {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏮 媽祖聖誕趣味遊戲 🏮</h1>
+            <p>慶祝媽祖聖誕，享受趣味遊戲，學習媽祖文化！</p>
+        </header>
+
+        <div class="games-grid">
+            <!-- 遊戲1: 媽祖文物配對 -->
+            <div class="game-card">
+                <h2>🎀 媽祖文物配對</h2>
+                <p>將文物與其說明配對。點擊兩個相匹配的項目！</p>
+                <div class="matching-grid" id="artefactGrid"></div>
+                <button onclick="initArtefactMatching()">重新開始</button>
+                <div class="game-status" id="artefactStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲2: 媽祖知識記憶 -->
+            <div class="game-card">
+                <h2>📚 媽祖知識記憶</h2>
+                <p>翻開卡片找出相同的成對知識點！</p>
+                <div class="memory-grid" id="knowledgeGrid"></div>
+                <button onclick="initKnowledgeMemory()">重新開始</button>
+                <div class="game-status" id="knowledgeStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲3: 媽祖聖跡問答 -->
+            <div class="game-card">
+                <h2>❓ 媽祖聖跡問答</h2>
+                <p>考驗你對媽祖故事的了解！</p>
+                <div class="quiz-question" id="quizQuestion">題目載入中...</div>
+                <div class="options" id="quizOptions"></div>
+                <button onclick="initQuiz()">下一題</button>
+                <div class="game-status" id="quizStatus">已答對: 0 題</div>
+            </div>
+
+            <!-- 遊戲4: 廟宇建築配對 -->
+            <div class="game-card">
+                <h2>🏯 廟宇建築配對</h2>
+                <p>將廟宇與其位置配對！</p>
+                <div class="matching-grid" id="templeGrid"></div>
+                <button onclick="initTempleMatching()">重新開始</button>
+                <div class="game-status" id="templeStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲5: 媽祖傳說選擇 -->
+            <div class="game-card">
+                <h2>✨ 媽祖傳說選擇</h2>
+                <p>根據描述選擇正確的媽祖故事！</p>
+                <div class="quiz-question" id="legendQuestion">故事載入中...</div>
+                <div class="options" id="legendOptions"></div>
+                <button onclick="initLegendGame()">下一個故事</button>
+                <div class="game-status" id="legendStatus">已答對: 0 個</div>
+            </div>
+
+            <!-- 遊戲6: 媽祖屬性拼圖 -->
+            <div class="game-card">
+                <h2>🎯 媽祖屬性拼圖</h2>
+                <p>將媽祖的特徵與其描述配對！</p>
+                <div class="matching-grid" id="attributeGrid"></div>
+                <button onclick="initAttributeMatching()">重新開始</button>
+                <div class="game-status" id="attributeStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+        </div>
+
+        <!-- 成績統計 -->
+        <div class="leaderboard">
+            <h3>📊 遊戲表現統計</h3>
+            <div class="leaderboard-item">
+                <span>文物配對最佳成績:</span>
+                <span id="bestArtefact">-</span>
+            </div>
+            <div class="leaderboard-item">
+                <span>知識記憶最佳步數:</span>
+                <span id="bestMemory">-</span>
+            </div>
+            <div class="leaderboard-item">
+                <span>聖跡問答最佳答對:</span>
+                <span id="bestQuiz">0</span>
+            </div>
+            <div class="leaderboard-item">
+                <span>傳說選擇最佳答對:</span>
+                <span id="bestLegend">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局統計
+        let stats = {
+            bestArtefact: 0,
+            bestMemory: Infinity,
+            bestQuiz: 0,
+            bestLegend: 0
+        };
+
+        // 遊戲1: 媽祖文物配對
+        const artefacts = [
+            { name: '媽祖雕像', desc: '媽祖的神聖雕像' },
+            { name: '平安符', desc: '保護信徒的符咒' },
+            { name: '香爐', desc: '祭拜媽祖的香爐' },
+            { name: '神轎', desc: '媽祖遊行用的轎子' }
+        ];
+
+        let artefactCards = [];
+        let selectedArtefact = [];
+        let artefactMatched = 0;
+
+        function initArtefactMatching() {
+            const shuffled = [...artefacts, ...artefacts].sort(() => Math.random() - 0.5);
+            artefactCards = shuffled;
+            selectedArtefact = [];
+            artefactMatched = 0;
+
+            const grid = document.getElementById('artefactGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = item.name;
+                btn.dataset.index = index;
+                btn.onclick = () => selectArtefact(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('artefactStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectArtefact(index, btn) {
+            if (selectedArtefact.length < 2 && !btn.classList.contains('matched')) {
+                selectedArtefact.push({ index, btn });
+                btn.classList.add('selected');
+
+                if (selectedArtefact.length === 2) {
+                    const [first, second] = selectedArtefact;
+                    if (artefactCards[first.index].name === artefactCards[second.index].name) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        artefactMatched++;
+                        selectedArtefact = [];
+
+                        if (artefactMatched === 4) {
+                            stats.bestArtefact = Math.max(stats.bestArtefact, 4);
+                            document.getElementById('bestArtefact').textContent = stats.bestArtefact;
+                            document.getElementById('artefactStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('artefactStatus').textContent = `已配對: ${artefactMatched}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            first.btn.classList.remove('selected');
+                            second.btn.classList.remove('selected');
+                            selectedArtefact = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 遊戲2: 媽祖知識記憶
+        const knowledge = ['🏮', '🏮', '⛩️', '⛩️', '🙏', '🙏', '🌊', '🌊', '⚓', '⚓', '🎆', '🎆', '🏵️', '🏵️', '👑', '👑'];
+        let knowledgeFlipped = [];
+        let knowledgeMatched = 0;
+        let knowledgeMoves = 0;
+
+        function initKnowledgeMemory() {
+            const shuffled = [...knowledge].sort(() => Math.random() - 0.5);
+            knowledgeFlipped = [];
+            knowledgeMatched = 0;
+            knowledgeMoves = 0;
+
+            const grid = document.getElementById('knowledgeGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'memory-card';
+                btn.textContent = '?';
+                btn.onclick = () => flipKnowledge(index, btn, shuffled);
+                grid.appendChild(btn);
+            });
+            document.getElementById('knowledgeStatus').textContent = '已翻轉: 0 步';
+        }
+
+        function flipKnowledge(index, btn, items) {
+            if (knowledgeFlipped.length < 2 && btn.textContent === '?') {
+                btn.textContent = items[index];
+                btn.classList.add('flipped');
+                knowledgeFlipped.push({ index, btn, item: items[index] });
+
+                if (knowledgeFlipped.length === 2) {
+                    knowledgeMoves++;
+                    if (knowledgeFlipped[0].item === knowledgeFlipped[1].item) {
+                        knowledgeMatched += 2;
+                        knowledgeFlipped = [];
+                        if (knowledgeMatched === knowledge.length) {
+                            stats.bestMemory = Math.min(stats.bestMemory, knowledgeMoves);
+                            document.getElementById('bestMemory').textContent = stats.bestMemory;
+                            document.getElementById('knowledgeStatus').textContent = `🎉 完成！用了 ${knowledgeMoves} 步`;
+                        } else {
+                            document.getElementById('knowledgeStatus').textContent = `已配對: ${knowledgeMatched}/${knowledge.length} | 步數: ${knowledgeMoves}`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            knowledgeFlipped[0].btn.textContent = '?';
+                            knowledgeFlipped[0].btn.classList.remove('flipped');
+                            knowledgeFlipped[1].btn.textContent = '?';
+                            knowledgeFlipped[1].btn.classList.remove('flipped');
+                            knowledgeFlipped = [];
+                            document.getElementById('knowledgeStatus').textContent = `已翻轉: ${knowledgeMoves} 步`;
+                        }, 800);
+                    }
+                }
+            }
+        }
+
+        // 遊戲3: 媽祖聖跡問答
+        const quizzes = [
+            {
+                question: '媽祖的原名是什麼？',
+                options: ['林默娘', '王默娘', '陳默娘', '朱默娘'],
+                correct: 0
+            },
+            {
+                question: '媽祖出生於哪一個朝代？',
+                options: ['唐朝', '宋朝', '元朝', '明朝'],
+                correct: 1
+            },
+            {
+                question: '媽祖主要保護哪些人？',
+                options: ['農民', '漁民和海上旅行者', '商人', '手工業者'],
+                correct: 1
+            },
+            {
+                question: '臺灣最著名的媽祖廟是在哪裡？',
+                options: ['台北', '台中', '台南', '高雄'],
+                correct: 1
+            },
+            {
+                question: '媽祖升天成神時的年紀是多少？',
+                options: ['28 歲', '29 歲', '30 歲', '35 歲'],
+                correct: 0
+            }
+        ];
+
+        let currentQuiz = 0;
+        let quizCorrect = 0;
+
+        function initQuiz() {
+            currentQuiz = Math.floor(Math.random() * quizzes.length);
+            const quiz = quizzes[currentQuiz];
+            document.getElementById('quizQuestion').textContent = quiz.question;
+
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+
+            quiz.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkQuiz(index, quiz.correct, btn);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('quizStatus').textContent = '已答對: ' + quizCorrect + ' 題';
+        }
+
+        function checkQuiz(index, correct, btn) {
+            if (index === correct) {
+                btn.classList.add('correct');
+                quizCorrect++;
+                stats.bestQuiz = Math.max(stats.bestQuiz, quizCorrect);
+                document.getElementById('bestQuiz').textContent = stats.bestQuiz;
+                document.getElementById('quizStatus').textContent = '✅ 正確！已答對: ' + quizCorrect + ' 題';
+            } else {
+                btn.classList.add('incorrect');
+                document.getElementById('quizStatus').textContent = '❌ 遺憾！答案是: ' + quizzes[currentQuiz].options[correct];
+            }
+            document.querySelectorAll('#quizOptions .option-btn').forEach(b => b.disabled = true);
+        }
+
+        // 遊戲4: 廟宇建築配對
+        const temples = [
+            { name: '澳門媽祖廟', location: '澳門' },
+            { name: '福建廈門媽祖廟', location: '福建' },
+            { name: '台灣中部媽祖廟', location: '台灣' },
+            { name: '新加坡安慶亭', location: '新加坡' }
+        ];
+
+        let templeCards = [];
+        let selectedTemple = [];
+        let templeMatched = 0;
+
+        function initTempleMatching() {
+            const shuffled = [...temples, ...temples].sort(() => Math.random() - 0.5);
+            templeCards = shuffled;
+            selectedTemple = [];
+            templeMatched = 0;
+
+            const grid = document.getElementById('templeGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = (index < 4) ? item.name : item.location;
+                btn.dataset.index = index;
+                btn.onclick = () => selectTemple(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('templeStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectTemple(index, btn) {
+            if (selectedTemple.length < 2 && !btn.classList.contains('matched')) {
+                selectedTemple.push({ index, btn });
+                btn.classList.add('selected');
+
+                if (selectedTemple.length === 2) {
+                    const [first, second] = selectedTemple;
+                    let isMatch = false;
+
+                    if ((first.index < 4 && second.index >= 4) || (first.index >= 4 && second.index < 4)) {
+                        const temple1 = templeCards[first.index < 4 ? first.index : second.index];
+                        const temple2 = templeCards[first.index < 4 ? second.index : first.index];
+                        isMatch = temple1.name === temple2.name;
+                    }
+
+                    if (isMatch) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        templeMatched++;
+                        selectedTemple = [];
+
+                        if (templeMatched === 4) {
+                            document.getElementById('templeStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('templeStatus').textContent = `已配對: ${templeMatched}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            first.btn.classList.remove('selected');
+                            second.btn.classList.remove('selected');
+                            selectedTemple = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 遊戲5: 媽祖傳說選擇
+        const legends = [
+            {
+                story: '媽祖舍身救父親，在海上拯救了危難中的船隻',
+                options: ['救父傳說', '降妖伏魔', '護佑漁民', '成仙升天'],
+                correct: 0
+            },
+            {
+                story: '媽祖用法力平息了海上的風浪，保護了漁民',
+                options: ['救父傳說', '平息風浪', '降妖伏魔', '西遊傳奇'],
+                correct: 1
+            },
+            {
+                story: '媽祖在天上成為海上女神，被封為天上聖母',
+                options: ['人間女神', '天上聖母', '海神娘娘', '觀世音菩薩'],
+                correct: 1
+            }
+        ];
+
+        let currentLegend = 0;
+        let legendCorrect = 0;
+
+        function initLegendGame() {
+            currentLegend = Math.floor(Math.random() * legends.length);
+            const legend = legends[currentLegend];
+            document.getElementById('legendQuestion').textContent = legend.story;
+
+            const optionsDiv = document.getElementById('legendOptions');
+            optionsDiv.innerHTML = '';
+
+            legend.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkLegend(index, legend.correct, btn);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('legendStatus').textContent = '已答對: ' + legendCorrect + ' 個';
+        }
+
+        function checkLegend(index, correct, btn) {
+            if (index === correct) {
+                btn.classList.add('correct');
+                legendCorrect++;
+                stats.bestLegend = Math.max(stats.bestLegend, legendCorrect);
+                document.getElementById('bestLegend').textContent = stats.bestLegend;
+                document.getElementById('legendStatus').textContent = '✅ 正確！已答對: ' + legendCorrect + ' 個';
+            } else {
+                btn.classList.add('incorrect');
+                document.getElementById('legendStatus').textContent = '❌ 遺憾！答案是: ' + legends[currentLegend].options[correct];
+            }
+            document.querySelectorAll('#legendOptions .option-btn').forEach(b => b.disabled = true);
+        }
+
+        // 遊戲6: 媽祖屬性拼圖
+        const attributes = [
+            { attr: '慈悲', desc: '心懷天下蒼生' },
+            { attr: '勇敢', desc: '無懼風險拯救他人' },
+            { attr: '聖潔', desc: '品德高尚純淨' },
+            { attr: '護佑', desc: '保護信徒平安' }
+        ];
+
+        let attributeCards = [];
+        let selectedAttribute = [];
+        let attributeMatched = 0;
+
+        function initAttributeMatching() {
+            const shuffled = [...attributes, ...attributes].sort(() => Math.random() - 0.5);
+            attributeCards = shuffled;
+            selectedAttribute = [];
+            attributeMatched = 0;
+
+            const grid = document.getElementById('attributeGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = (index < 4) ? item.attr : item.desc;
+                btn.onclick = () => selectAttribute(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('attributeStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectAttribute(index, btn) {
+            if (selectedAttribute.length < 2 && !btn.classList.contains('matched')) {
+                selectedAttribute.push({ index, btn });
+                btn.classList.add('selected');
+
+                if (selectedAttribute.length === 2) {
+                    const [first, second] = selectedAttribute;
+                    let isMatch = false;
+
+                    if ((first.index < 4 && second.index >= 4) || (first.index >= 4 && second.index < 4)) {
+                        const attr1 = attributeCards[first.index < 4 ? first.index : second.index];
+                        const attr2 = attributeCards[first.index < 4 ? second.index : first.index];
+                        isMatch = attr1.attr === attr2.attr;
+                    }
+
+                    if (isMatch) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        attributeMatched++;
+                        selectedAttribute = [];
+
+                        if (attributeMatched === 4) {
+                            document.getElementById('attributeStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('attributeStatus').textContent = `已配對: ${attributeMatched}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            first.btn.classList.remove('selected');
+                            second.btn.classList.remove('selected');
+                            selectedAttribute = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 初始化所有遊戲
+        window.onload = () => {
+            initArtefactMatching();
+            initKnowledgeMemory();
+            initQuiz();
+            initTempleMatching();
+            initLegendGame();
+            initAttributeMatching();
+        };
+    </script>
+</body>
+</html>

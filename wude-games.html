@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>武德武侯宮 神祇文化互動遊戲</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', '微軟正黑體', sans-serif;
+            background: linear-gradient(135deg, #8b4513 0%, #d4af37 50%, #8b0000 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        header .subtitle {
+            font-size: 1em;
+            color: #ffe4b5;
+            font-weight: bold;
+        }
+
+        /* 廟宇介紹區 */
+        .intro-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-left: 5px solid #8b0000;
+        }
+
+        .intro-section h2 {
+            color: #8b0000;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .intro-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .intro-card h3 {
+            color: #8b0000;
+            margin-bottom: 10px;
+        }
+
+        .intro-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #d4af37;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-card h2 {
+            color: #8b0000;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .game-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* 遊戲網格 */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .game-item {
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            font-weight: bold;
+            user-select: none;
+            border: 2px solid transparent;
+        }
+
+        .game-item:hover {
+            transform: scale(1.05);
+            background: #e8e8e8;
+        }
+
+        .game-item.selected {
+            border-color: #8b0000;
+            background: #ffe4e1;
+        }
+
+        .game-item.matched {
+            background: #51cf66;
+            color: white;
+            border-color: #51cf66;
+        }
+
+        /* 記憶卡片 */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8b0000 0%, #d4af37 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            color: white;
+            margin: 0 auto;
+            font-weight: bold;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .memory-card.flipped {
+            background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+            color: #333;
+        }
+
+        /* 選項按鈕 */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            padding: 12px;
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            border-color: #8b0000;
+            background: #f9f9f9;
+        }
+
+        .option-btn.correct {
+            background: #51cf66;
+            color: white;
+            border-color: #51cf66;
+        }
+
+        .option-btn.incorrect {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+        /* 遊戲狀態 */
+        .game-status {
+            margin-top: 15px;
+            padding: 10px;
+            background: #ffd700;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            min-height: 30px;
+        }
+
+        /* 按鈕 */
+        button {
+            background: linear-gradient(135deg, #8b0000 0%, #d4af37 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* 配對遊戲 */
+        .matching-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .match-item {
+            padding: 15px;
+            text-align: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .match-item:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        .match-item.matched {
+            background: #51cf66;
+            color: white;
+        }
+
+        /* 知識卡 */
+        .knowledge-card {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #8b0000;
+            margin: 15px 0;
+        }
+
+        .knowledge-card h4 {
+            color: #8b0000;
+            margin-bottom: 8px;
+        }
+
+        .knowledge-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        /* 排行榜 */
+        .leaderboard {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 2px solid #8b0000;
+        }
+
+        .leaderboard h3 {
+            color: #8b0000;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .leaderboard-label {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .leaderboard-value {
+            color: #8b0000;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* 中英文簡介 */
+        .bilingual-intro {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(214, 175, 55, 0.1) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #d4af37;
+        }
+
+        .bilingual-intro .lang-section {
+            margin-bottom: 15px;
+        }
+
+        .bilingual-intro .lang-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .bilingual-intro h3 {
+            color: #8b0000;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .bilingual-intro p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+
+        /* 回合計數器 */
+        .round-counter {
+            background: #ffd700;
+            border-radius: 8px;
+            padding: 8px 15px;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        .round-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            font-size: 0.85em;
+        }
+
+        .round-display .round-text {
+            font-weight: bold;
+            color: #8b0000;
+        }
+
+        /* 動畫 */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .memory-card {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏯 武德武侯宮 🏯</h1>
+            <p>天官│五路財神│廟宇信仰 神祇文化互動遊戲</p>
+            <p class="subtitle">認識神靈歷史，體驗信仰文化</p>
+        </header>
+
+        <!-- 中英文簡介 -->
+        <div class="bilingual-intro">
+            <div class="lang-section">
+                <h3>🌐 簡介 / Introduction</h3>
+            </div>
+            <div class="lang-section">
+                <h4 style="color: #8b0000; margin-bottom: 8px;">中文介紹</h4>
+                <p>歡迎來到武德武侯宮神祇文化互動遊戲園地！本遊戲融合傳統信仰文化、互動娛樂與知識教育，帶領您認識天官大帝與五路財神的故事。透過六款精心設計的回合制遊戲，您可以邊玩邊學，深入瞭解中華民間信仰的精髓。每個遊戲都設有回合限制，考驗您的反應速度與知識深度。祝您遊戲愉快！</p>
+            </div>
+            <div class="lang-section">
+                <h4 style="color: #8b0000; margin-bottom: 8px;">English Introduction</h4>
+                <p>Welcome to the Wu De Wu Hou Temple Deity Culture Interactive Game! This platform combines traditional faith culture, interactive entertainment, and educational content to introduce you to the stories of the Celestial Official (Tian Guan) and the Five Wealth Deities. Through six carefully designed round-based games, you can learn while playing and deepen your understanding of Chinese folk beliefs. Each game features round limits that test your reaction speed and knowledge. Enjoy the games!</p>
+            </div>
+        </div>
+
+        <!-- 廟宇與神祇介紹 -->
+        <div class="intro-section">
+            <h2>🏮 廟宇與神祇介紹</h2>
+            <div class="intro-content">
+                <div class="intro-card">
+                    <h3>武德武侯宮</h3>
+                    <p>位於中臺地區的古剎，香火鼎盛。供奉天官與五路財神等多位神祇，是信徒祈福的聖地，承載著深厚的文化內涵。</p>
+                </div>
+                <div class="intro-card">
+                    <h3>天官大帝</h3>
+                    <p>道教中的三官大帝之首，掌管上界，專司賜福。是祈求福祿的對象，深受信徒尊敬，象徵天恩浩蕩。</p>
+                </div>
+                <div class="intro-card">
+                    <h3>五路財神</h3>
+                    <p>由五尊財神組成：中路趙公明、東路招寶天尊、西路納珍天尊、南路招庫天尊、北路利市仙官。民間信仰中掌管財富、商運與福報，是工商界與企業的守護神。</p>
+                </div>
+                <div class="intro-card">
+                    <h3>廟宇信仰</h3>
+                    <p>武德武侯宮承傳道教文化，透過祭祀各路神仙來祈求家業興隆、財運亨通、平安康樂。是信徒品德修養與信仰寄託的重要場所。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="games-grid">
+            <!-- 遊戲1: 神祇配對 -->
+            <div class="game-card">
+                <h2>🎯 神祇配對遊戲</h2>
+                <p>將神祇與其職責配對。點擊兩個相關的項目！</p>
+                <div class="round-display">
+                    <span>回合制遊戲</span>
+                    <span class="round-text" id="deityRound">第 0 / 3 回合</span>
+                </div>
+                <div class="matching-grid" id="deityGrid"></div>
+                <button onclick="initDeityMatching()">重新開始</button>
+                <div class="game-status" id="deityStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲2: 神祇歷史記憶 -->
+            <div class="game-card">
+                <h2>📚 神祇記憶遊戲</h2>
+                <p>翻開卡片找出相同的神祇符號！</p>
+                <div class="round-display">
+                    <span>回合制遊戲</span>
+                    <span class="round-text" id="historyRound">第 0 / 1 回合</span>
+                </div>
+                <div class="memory-grid" id="historyGrid"></div>
+                <button onclick="initHistoryMemory()">重新開始</button>
+                <div class="game-status" id="historyStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲3: 神祇知識問答 -->
+            <div class="game-card">
+                <h2>❓ 神祇知識問答</h2>
+                <p>考驗你對神祇的了解！</p>
+                <div class="round-display">
+                    <span>回合制遊戲</span>
+                    <span class="round-text" id="quizRound">第 0 / 5 回合</span>
+                </div>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0;" id="quizQuestion">題目載入中...</div>
+                <div class="options" id="quizOptions"></div>
+                <button onclick="initQuiz()">下一題</button>
+                <div class="game-status" id="quizStatus">已答對: 0 題</div>
+            </div>
+
+            <!-- 遊戲4: 廟宇歷史配對 -->
+            <div class="game-card">
+                <h2>🏛️ 廟宇與歷史配對</h2>
+                <p>將廟宇名稱與其特色配對！</p>
+                <div class="round-display">
+                    <span>回合制遊戲</span>
+                    <span class="round-text" id="templeRound">第 0 / 3 回合</span>
+                </div>
+                <div class="matching-grid" id="templeGrid"></div>
+                <button onclick="initTempleMatching()">重新開始</button>
+                <div class="game-status" id="templeStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+
+            <!-- 遊戲5: 信仰文化選擇 -->
+            <div class="game-card">
+                <h2>✨ 信仰文化知識</h2>
+                <p>選擇正確的信仰文化知識！</p>
+                <div class="round-display">
+                    <span>回合制遊戲</span>
+                    <span class="round-text" id="cultRound">第 0 / 3 回合</span>
+                </div>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0;" id="cultQuestion">載入中...</div>
+                <div class="options" id="cultOptions"></div>
+                <button onclick="initCultureQuiz()">下一題</button>
+                <div class="game-status" id="cultStatus">已答對: 0 個</div>
+            </div>
+
+            <!-- 遊戲6: 神祇屬性拼圖 -->
+            <div class="game-card">
+                <h2>🎨 神祇屬性拼圖</h2>
+                <p>將神祇與其象徵物品配對！</p>
+                <div class="round-display">
+                    <span>回合制遊戲</span>
+                    <span class="round-text" id="attributeRound">第 0 / 3 回合</span>
+                </div>
+                <div class="matching-grid" id="attributeGrid"></div>
+                <button onclick="initAttributeMatching()">重新開始</button>
+                <div class="game-status" id="attributeStatus">準備好了嗎？開始遊戲！</div>
+            </div>
+        </div>
+
+        <!-- 神祇知識卡 -->
+        <div class="intro-section">
+            <h2>📖 神祇知識寶庫</h2>
+            <div class="knowledge-card">
+                <h4>⭐ 天官大帝</h4>
+                <p><strong>原身：</strong>堯帝 | <strong>職責：</strong>掌管天府，賜福人間 | <strong>象徵：</strong>仁德、福祿 | <strong>崇拜日：</strong>正月十五 | <strong>特徵：</strong>居上清三官之首，代表天恩</p>
+            </div>
+            <div class="knowledge-card">
+                <h4>⭐ 五路財神</h4>
+                <p><strong>中路：</strong>趙公明，掌管正財富 | <strong>東路：</strong>招寶天尊，掌管東方財運 | <strong>西路：</strong>納珍天尊，掌管西方寶藏 | <strong>崇拜日：</strong>農曆正月初五迎財神 | <strong>特徵：</strong>工商界與商人的守護神，象徵財運興隆</p>
+            </div>
+            <div class="knowledge-card">
+                <h4>⭐ 南北路財神</h4>
+                <p><strong>南路：</strong>招庫天尊，掌管南方繁榮，紅臉象徵熱誠 | <strong>北路：</strong>利市仙官，掌管北方利益，黑臉象徵沉穩 | <strong>職責：</strong>五路共同掌管四面八方的財運 | <strong>象徵：</strong>五方齊聚，財祿齊臨 | <strong>特徵：</strong>祈求商業繁榮與生意興隆</p>
+            </div>
+            <div class="knowledge-card">
+                <h4>⭐ 信仰與祭祀</h4>
+                <p><strong>供奉方式：</strong>上香、獻金、敬茶 | <strong>祈福內容：</strong>家庭平安、生意興隆、官位升遷 | <strong>傳統節日：</strong>正月初五迎財神，農曆六月二十四關公聖誕 | <strong>文化意義：</strong>傳承孝道、忠義與德行的中華文明</p>
+            </div>
+        </div>
+
+        <!-- 成績統計 -->
+        <div class="leaderboard">
+            <h3>📊 遊戲表現統計</h3>
+            <div class="leaderboard-item">
+                <span class="leaderboard-label">神祇配對最佳成績:</span>
+                <span class="leaderboard-value" id="bestDeity">-</span>
+            </div>
+            <div class="leaderboard-item">
+                <span class="leaderboard-label">記憶遊戲最佳步數:</span>
+                <span class="leaderboard-value" id="bestMemory">-</span>
+            </div>
+            <div class="leaderboard-item">
+                <span class="leaderboard-label">知識問答最佳答對:</span>
+                <span class="leaderboard-value" id="bestQuiz">0</span>
+            </div>
+            <div class="leaderboard-item">
+                <span class="leaderboard-label">文化知識最佳答對:</span>
+                <span class="leaderboard-value" id="bestCulture">0</span>
+            </div>
+            <div class="leaderboard-item">
+                <span class="leaderboard-label">總遊戲次數:</span>
+                <span class="leaderboard-value" id="totalGames">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局統計與回合計數
+        let stats = {
+            bestDeity: 0,
+            bestMemory: Infinity,
+            bestQuiz: 0,
+            bestCulture: 0,
+            totalGames: 0
+        };
+
+        let rounds = {
+            deity: 0,
+            history: 0,
+            quiz: 0,
+            temple: 0,
+            cult: 0,
+            attribute: 0
+        };
+
+        const maxRounds = {
+            deity: 3,
+            history: 1,
+            quiz: 5,
+            temple: 3,
+            cult: 3,
+            attribute: 3
+        };
+
+        // 遊戲1: 神祇配對
+        const deities = [
+            { name: '天官大帝', role: '掌管福祿' },
+            { name: '趙公明', role: '中路財神之主' },
+            { name: '招寶天尊', role: '東路財神' },
+            { name: '納珍天尊', role: '西路財神' }
+        ];
+
+        let deityCards = [];
+        let selectedDeity = [];
+        let deityMatched = 0;
+
+        function initDeityMatching() {
+            rounds.deity++;
+            if (rounds.deity > maxRounds.deity) rounds.deity = 1;
+            document.getElementById('deityRound').textContent = `第 ${rounds.deity} / ${maxRounds.deity} 回合`;
+
+            const shuffled = [...deities, ...deities].sort(() => Math.random() - 0.5);
+            deityCards = shuffled;
+            selectedDeity = [];
+            deityMatched = 0;
+            stats.totalGames++;
+
+            const grid = document.getElementById('deityGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = (index < 4) ? item.name : item.role;
+                btn.dataset.index = index;
+                btn.onclick = () => selectDeity(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('deityStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectDeity(index, btn) {
+            if (selectedDeity.length < 2 && !btn.classList.contains('matched')) {
+                selectedDeity.push({ index, btn });
+                btn.classList.add('selected');
+
+                if (selectedDeity.length === 2) {
+                    const [first, second] = selectedDeity;
+                    let isMatch = false;
+
+                    if ((first.index < 4 && second.index >= 4) || (first.index >= 4 && second.index < 4)) {
+                        const deity1 = deityCards[first.index < 4 ? first.index : second.index];
+                        const deity2 = deityCards[first.index < 4 ? second.index : first.index];
+                        isMatch = deity1.name === deity2.name;
+                    }
+
+                    if (isMatch) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        deityMatched++;
+                        selectedDeity = [];
+
+                        if (deityMatched === 4) {
+                            stats.bestDeity = 4;
+                            document.getElementById('bestDeity').textContent = '4/4 ✅';
+                            document.getElementById('deityStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('deityStatus').textContent = `已配對: ${deityMatched}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            first.btn.classList.remove('selected');
+                            second.btn.classList.remove('selected');
+                            selectedDeity = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 遊戲2: 神祇歷史記憶
+        const history = ['🏮', '🏮', '⚔️', '⚔️', '💰', '💰', '🌊', '🌊', '👑', '👑', '🏯', '🏯', '✨', '✨', '🎆', '🎆'];
+        let historyFlipped = [];
+        let historyMatched = 0;
+        let historyMoves = 0;
+
+        function initHistoryMemory() {
+            rounds.history++;
+            if (rounds.history > maxRounds.history) rounds.history = 1;
+            document.getElementById('historyRound').textContent = `第 ${rounds.history} / ${maxRounds.history} 回合`;
+
+            const shuffled = [...history].sort(() => Math.random() - 0.5);
+            historyFlipped = [];
+            historyMatched = 0;
+            historyMoves = 0;
+            stats.totalGames++;
+
+            const grid = document.getElementById('historyGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'memory-card';
+                btn.textContent = '?';
+                btn.onclick = () => flipHistory(index, btn, shuffled);
+                grid.appendChild(btn);
+            });
+            document.getElementById('historyStatus').textContent = '已翻轉: 0 步';
+        }
+
+        function flipHistory(index, btn, items) {
+            if (historyFlipped.length < 2 && btn.textContent === '?') {
+                btn.textContent = items[index];
+                btn.classList.add('flipped');
+                historyFlipped.push({ index, btn, item: items[index] });
+
+                if (historyFlipped.length === 2) {
+                    historyMoves++;
+                    if (historyFlipped[0].item === historyFlipped[1].item) {
+                        historyMatched += 2;
+                        historyFlipped = [];
+                        if (historyMatched === history.length) {
+                            stats.bestMemory = Math.min(stats.bestMemory, historyMoves);
+                            document.getElementById('bestMemory').textContent = stats.bestMemory + ' 步';
+                            document.getElementById('historyStatus').textContent = `🎉 完成！用了 ${historyMoves} 步`;
+                        } else {
+                            document.getElementById('historyStatus').textContent = `已配對: ${historyMatched}/${history.length} | 步數: ${historyMoves}`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            historyFlipped[0].btn.textContent = '?';
+                            historyFlipped[0].btn.classList.remove('flipped');
+                            historyFlipped[1].btn.textContent = '?';
+                            historyFlipped[1].btn.classList.remove('flipped');
+                            historyFlipped = [];
+                            document.getElementById('historyStatus').textContent = `已翻轉: ${historyMoves} 步`;
+                        }, 800);
+                    }
+                }
+            }
+        }
+
+        // 遊戲3: 神祇知識問答
+        const quizzes = [
+            {
+                question: '天官大帝的原身是誰？',
+                options: ['堯帝', '舜帝', '禹帝', '湯帝'],
+                correct: 0
+            },
+            {
+                question: '五路財神的中路財神是誰？',
+                options: ['招寶天尊', '趙公明', '納珍天尊', '利市仙官'],
+                correct: 1
+            },
+            {
+                question: '迎財神的傳統節日是農曆何時？',
+                options: ['正月初一', '正月初五', '六月十六', '十二月三十'],
+                correct: 1
+            },
+            {
+                question: '五路財神共有幾尊？',
+                options: ['3 尊', '4 尊', '5 尊', '6 尊'],
+                correct: 2
+            },
+            {
+                question: '以下哪一位是北路財神？',
+                options: ['趙公明', '招寶天尊', '納珍天尊', '利市仙官'],
+                correct: 3
+            }
+        ];
+
+        let currentQuiz = 0;
+        let quizCorrect = 0;
+
+        function initQuiz() {
+            rounds.quiz++;
+            if (rounds.quiz > maxRounds.quiz) rounds.quiz = 1;
+            document.getElementById('quizRound').textContent = `第 ${rounds.quiz} / ${maxRounds.quiz} 回合`;
+
+            currentQuiz = Math.floor(Math.random() * quizzes.length);
+            const quiz = quizzes[currentQuiz];
+            document.getElementById('quizQuestion').textContent = quiz.question;
+            stats.totalGames++;
+
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+
+            quiz.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkQuiz(index, quiz.correct, btn);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('quizStatus').textContent = '已答對: ' + quizCorrect + ' 題';
+        }
+
+        function checkQuiz(index, correct, btn) {
+            if (index === correct) {
+                btn.classList.add('correct');
+                quizCorrect++;
+                stats.bestQuiz = Math.max(stats.bestQuiz, quizCorrect);
+                document.getElementById('bestQuiz').textContent = stats.bestQuiz + ' 題';
+                document.getElementById('quizStatus').textContent = '✅ 正確！已答對: ' + quizCorrect + ' 題';
+            } else {
+                btn.classList.add('incorrect');
+                document.getElementById('quizStatus').textContent = '❌ 遺憾！答案是: ' + quizzes[currentQuiz].options[correct];
+            }
+            document.querySelectorAll('#quizOptions .option-btn').forEach(b => b.disabled = true);
+        }
+
+        // 遊戲4: 廟宇歷史配對
+        const temples = [
+            { name: '武德武侯宮', history: '供奉天官與五路財神' },
+            { name: '戲台', history: '舉辦廟會酬神活動' },
+            { name: '香爐及祭壇', history: '信徒日常祈福朝拜' },
+            { name: '廟宇建築', history: '融合傳統文化與工藝' }
+        ];
+
+        let templeCards = [];
+        let selectedTemple = [];
+        let templeMatched = 0;
+
+        function initTempleMatching() {
+            rounds.temple++;
+            if (rounds.temple > maxRounds.temple) rounds.temple = 1;
+            document.getElementById('templeRound').textContent = `第 ${rounds.temple} / ${maxRounds.temple} 回合`;
+
+            const shuffled = [...temples, ...temples].sort(() => Math.random() - 0.5);
+            templeCards = shuffled;
+            selectedTemple = [];
+            templeMatched = 0;
+            stats.totalGames++;
+
+            const grid = document.getElementById('templeGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = (index < 4) ? item.name : item.history;
+                btn.onclick = () => selectTemple(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('templeStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectTemple(index, btn) {
+            if (selectedTemple.length < 2 && !btn.classList.contains('matched')) {
+                selectedTemple.push({ index, btn });
+                btn.classList.add('selected');
+
+                if (selectedTemple.length === 2) {
+                    const [first, second] = selectedTemple;
+                    let isMatch = false;
+
+                    if ((first.index < 4 && second.index >= 4) || (first.index >= 4 && second.index < 4)) {
+                        const temple1 = templeCards[first.index < 4 ? first.index : second.index];
+                        const temple2 = templeCards[first.index < 4 ? second.index : first.index];
+                        isMatch = temple1.name === temple2.name;
+                    }
+
+                    if (isMatch) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        templeMatched++;
+                        selectedTemple = [];
+
+                        if (templeMatched === 4) {
+                            document.getElementById('templeStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('templeStatus').textContent = `已配對: ${templeMatched}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            first.btn.classList.remove('selected');
+                            second.btn.classList.remove('selected');
+                            selectedTemple = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 遊戲5: 信仰文化選擇
+        const cultures = [
+            {
+                question: '道教中的三官大帝分別掌管？',
+                options: ['天、地、人', '日、月、星', '風、火、水', '仁、義、禮'],
+                correct: 0
+            },
+            {
+                question: '五路財神的東路財神是誰？',
+                options: ['趙公明', '招寶天尊', '納珍天尊', '招庫天尊'],
+                correct: 1
+            },
+            {
+                question: '五路財神主要保護哪些人？',
+                options: ['只有商人', '只有工人', '商人與工商界', '農民與工人'],
+                correct: 2
+            }
+        ];
+
+        let currentCulture = 0;
+        let cultureCorrect = 0;
+
+        function initCultureQuiz() {
+            rounds.cult++;
+            if (rounds.cult > maxRounds.cult) rounds.cult = 1;
+            document.getElementById('cultRound').textContent = `第 ${rounds.cult} / ${maxRounds.cult} 回合`;
+
+            currentCulture = Math.floor(Math.random() * cultures.length);
+            const culture = cultures[currentCulture];
+            document.getElementById('cultQuestion').textContent = culture.question;
+            stats.totalGames++;
+
+            const optionsDiv = document.getElementById('cultOptions');
+            optionsDiv.innerHTML = '';
+
+            culture.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkCulture(index, culture.correct, btn);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('cultStatus').textContent = '已答對: ' + cultureCorrect + ' 個';
+        }
+
+        function checkCulture(index, correct, btn) {
+            if (index === correct) {
+                btn.classList.add('correct');
+                cultureCorrect++;
+                stats.bestCulture = Math.max(stats.bestCulture, cultureCorrect);
+                document.getElementById('bestCulture').textContent = stats.bestCulture + ' 個';
+                document.getElementById('cultStatus').textContent = '✅ 正確！已答對: ' + cultureCorrect + ' 個';
+            } else {
+                btn.classList.add('incorrect');
+                document.getElementById('cultStatus').textContent = '❌ 遺憾！答案是: ' + cultures[currentCulture].options[correct];
+            }
+            document.querySelectorAll('#cultOptions .option-btn').forEach(b => b.disabled = true);
+        }
+
+        // 遊戲6: 神祇屬性拼圖
+        const attributes = [
+            { god: '天官大帝', symbol: '福祿象徵' },
+            { god: '趙公明', symbol: '中路財神之主' },
+            { god: '招寶天尊', symbol: '東方招寶' },
+            { god: '納珍天尊', symbol: '西方納珍' }
+        ];
+
+        let attributeCards = [];
+        let selectedAttribute = [];
+        let attributeMatched = 0;
+
+        function initAttributeMatching() {
+            rounds.attribute++;
+            if (rounds.attribute > maxRounds.attribute) rounds.attribute = 1;
+            document.getElementById('attributeRound').textContent = `第 ${rounds.attribute} / ${maxRounds.attribute} 回合`;
+
+            const shuffled = [...attributes, ...attributes].sort(() => Math.random() - 0.5);
+            attributeCards = shuffled;
+            selectedAttribute = [];
+            attributeMatched = 0;
+            stats.totalGames++;
+
+            const grid = document.getElementById('attributeGrid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'match-item';
+                btn.textContent = (index < 4) ? item.god : item.symbol;
+                btn.onclick = () => selectAttribute(index, btn);
+                grid.appendChild(btn);
+            });
+            document.getElementById('attributeStatus').textContent = '已配對: 0/4';
+        }
+
+        function selectAttribute(index, btn) {
+            if (selectedAttribute.length < 2 && !btn.classList.contains('matched')) {
+                selectedAttribute.push({ index, btn });
+                btn.classList.add('selected');
+
+                if (selectedAttribute.length === 2) {
+                    const [first, second] = selectedAttribute;
+                    let isMatch = false;
+
+                    if ((first.index < 4 && second.index >= 4) || (first.index >= 4 && second.index < 4)) {
+                        const attr1 = attributeCards[first.index < 4 ? first.index : second.index];
+                        const attr2 = attributeCards[first.index < 4 ? second.index : first.index];
+                        isMatch = attr1.god === attr2.god;
+                    }
+
+                    if (isMatch) {
+                        first.btn.classList.add('matched');
+                        second.btn.classList.add('matched');
+                        attributeMatched++;
+                        selectedAttribute = [];
+
+                        if (attributeMatched === 4) {
+                            document.getElementById('attributeStatus').textContent = '🎉 完美配對！';
+                        } else {
+                            document.getElementById('attributeStatus').textContent = `已配對: ${attributeMatched}/4`;
+                        }
+                    } else {
+                        setTimeout(() => {
+                            first.btn.classList.remove('selected');
+                            second.btn.classList.remove('selected');
+                            selectedAttribute = [];
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        // 初始化所有遊戲
+        window.onload = () => {
+            document.getElementById('totalGames').textContent = '0';
+            // 初始化回合計數器
+            rounds.deity = 0;
+            rounds.history = 0;
+            rounds.quiz = 0;
+            rounds.temple = 0;
+            rounds.cult = 0;
+            rounds.attribute = 0;
+            initDeityMatching();
+            initHistoryMemory();
+            initQuiz();
+            initTempleMatching();
+            initCultureQuiz();
+            initAttributeMatching();
+        };
+
+        // 更新遊戲統計
+        setInterval(() => {
+            document.getElementById('totalGames').textContent = stats.totalGames;
+        }, 500);
+    </script>
+</body>
+</html>
